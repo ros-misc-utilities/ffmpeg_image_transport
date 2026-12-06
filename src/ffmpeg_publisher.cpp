@@ -96,6 +96,13 @@ static const ParameterDefinition params[] = {
      .set__description("enable performance timing")
      .set__read_only(false),
    ""},
+  {ParameterValue(false),
+   ParameterDescriptor()
+     .set__name("vaapi_rgb_conversion")
+     .set__type(ParameterType::PARAMETER_BOOL)
+     .set__description("upload packed RGB and use VAAPI for NV12 conversion")
+     .set__read_only(false),
+   ""},
   {ParameterValue("bgr8"),
    ParameterDescriptor()
      .set__name("cv_bridge_target_format")
@@ -142,6 +149,8 @@ void FFMPEGPublisher::declareParameter(NodeType node, const ParameterDefinition 
     encoder_.setBitRate(v.get<int>());
   } else if (n == "gop_size") {
     encoder_.setGOPSize(v.get<int>());
+  } else if (n == "vaapi_rgb_conversion") {
+    encoder_.setVaapiRgbConversion(v.get<bool>());
   } else if (n == "cv_bridge_target_format") {
     RCLCPP_INFO_STREAM(logger_, "setting cv_bridge_target_format: " << v.get<std::string>());
     encoder_.setCVBridgeTargetFormat(v.get<std::string>());
