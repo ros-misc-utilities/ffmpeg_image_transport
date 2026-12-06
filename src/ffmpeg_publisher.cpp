@@ -139,7 +139,10 @@ void FFMPEGPublisher::declareParameter(NodeType node, const ParameterDefinition 
   } else if (n == "max_b_frames") {
     encoder_.setMaxBFrames(v.get<int>());
   } else if (n == "bit_rate") {
-    encoder_.setBitRate(v.get<int>());
+    const int bitrate = v.get<int>();
+    if (bitrate >= 0) {
+      encoder_.setBitRate(bitrate);
+    }
   } else if (n == "gop_size") {
     encoder_.setGOPSize(v.get<int>());
   } else if (n == "cv_bridge_target_format") {
