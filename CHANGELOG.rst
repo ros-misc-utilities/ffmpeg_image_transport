@@ -2,6 +2,25 @@
 Changelog for package ffmpeg_image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* no need to change workdir for test
+* Export image_transport feature flags through a generated header
+  The image_transport API feature switches were set with add_definitions(),
+  which only applies to this package's own build. The installed headers
+  (parameter_definition.hpp, ffmpeg_publisher.hpp, ffmpeg_subscriber.hpp)
+  branch on the same macros, so a downstream package including them saw
+  different declarations than the library was built with, leading to
+  compile or link errors (e.g. ParameterDefinition::declare taking
+  rclcpp::Node * instead of image_transport::RequiredInterfaces).
+  Generate ffmpeg_image_transport/image_transport_features.hpp with
+  configure_file() instead, install it with the other headers and include
+  it where the macros are tested. The macros get an FFMPEG_IMAGE_TRANSPORT\_
+  prefix so they no longer live in image_transport's namespace. No compile
+  flags are exported and downstream CMake needs no changes.
+  Fixes `#64 <https://github.com/ros-misc-utilities/ffmpeg_image_transport/issues/64>`_
+* Contributors: Bernd Pfrommer, Patrick Roncagliolo
+
 3.0.5 (2026-10-08)
 ------------------
 * document output_encoding and cv_bridge_target_format parameters
