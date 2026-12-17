@@ -2,8 +2,8 @@
 Changelog for package ffmpeg_image_transport
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.0.6 (2026-12-17)
+------------------
 * no need to change workdir for test
 * Export image_transport feature flags through a generated header
   The image_transport API feature switches were set with add_definitions(),
